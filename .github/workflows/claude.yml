@@ -17,7 +17,6 @@ permissions:
 
 jobs:
   claude:
-    # Only run when @claude is mentioned (for issue_comment) or on relevant issue/PR events
     if: |
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))) ||
@@ -34,6 +33,17 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # Optional: restrict tools or add custom instructions
-          # additional_permissions: |
-          #   actions: read
+          allowed_tools: "WebSearch,WebFetch,Read,Glob,Grep,Edit,Write,Bash"
+          mcp_config: |
+            {
+              "mcpServers": {
+                "microsoft-docs": {
+                  "command": "npx",
+                  "args": ["-y", "microsoft-docs-mcp"]
+                },
+                "context7": {
+                  "command": "npx",
+                  "args": ["-y", "@upstash/context7-mcp"]
+                }
+              }
+            }
