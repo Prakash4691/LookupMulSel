@@ -33,6 +33,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          custom_instructions: "For library docs use context7; for Microsoft docs use microsoft-docs."
           allowed_tools: "WebSearch,WebFetch,Read,Glob,Grep,Edit,Write,Bash"
           mcp_config: |
             {
